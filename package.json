@@ -1,0 +1,31 @@
+{
+  "name": "messenger-electron",
+  "version": "1.0.0",
+  "description": "Локальный мессенджер",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "shado",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.shado.messenger",
+    "productName": "messenger",
+    "artifactName": "${productName}.${ext}",
+    "win": {
+      "target": "portable"
+    }
+  }
+}

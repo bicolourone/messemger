@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Локальный мессенджер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+
+
+  <div id="auth-screen" class="screen">
+    <div class="auth-card">
+      <h1>💬 Мессенджер</h1>
+      <div class="auth-tabs">
+        <button id="tab-login" class="active">Вход</button>
+        <button id="tab-register">Регистрация</button>
+      </div>
+      <input id="name-input" type="text" placeholder="Логин" maxlength="20">
+      <div id="auth-actions">
+        <button id="btn-login" class="primary-btn">Войти в аккаунт</button>
+        <button id="btn-register" class="primary-btn hidden">Создать аккаунт</button>
+      </div>
+      <div id="auth-error" class="error"></div>
+      <button id="btn-delete-acc" class="danger-btn hidden">Удалить этот аккаунт</button>
+    </div>
+  </div>
+
+
+  <div id="chat-screen" class="screen hidden">
+    <aside class="sidebar">
+    
+      <div class="user-profile">
+        <img id="my-avatar" src="uploads/default.png" alt="Avatar">
+        <div class="user-info">
+          <strong id="my-name"></strong>
+          <label for="avatar-upload" class="change-avatar-label">Сменить аватар</label>
+          <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+          
+          <select id="theme-select" class="theme-select">
+            <option value="dark">Тёмная</option>
+            <option value="light">Светлая</option>
+            <option value="blue">Синяя</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sidebar-header">
+        <span>Онлайн</span>
+        <span id="online-count" class="badge">0</span>
+      </div>
+      <ul id="users-list"></ul>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <strong>Общий чат</strong>
+      </header>
+      <div id="messages" class="messages"></div>
+      <form id="message-form" class="message-form">
+        <input type="file" id="file-input" style="display: none;">
+        
+        <div class="input-wrapper">
+          <!-- СКРЕПКА ДОЛЖНА БЫТЬ ЗДЕСЬ -->
+          <button type="button" id="attach-btn" class="attach-btn" title="Прикрепить файл">📎</button>
+          
+          <input id="message-input" type="text" placeholder="Введите сообщение..." autocomplete="off">
+          
+          <button type="button" id="emoji-btn" class="emoji-btn" title="Эмодзи">😊</button>
+          
+          <button type="submit" class="send-btn" title="Отправить">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- ПАНЕЛЬ ЭМОДЗИ (остается ниже) -->
+        <div id="emoji-picker" class="emoji-picker hidden">
+           ...
+        </div>
+      </form>
+
+        <!-- ПАНЕЛЬ ЭМОДЗИ -->
+        <div id="emoji-picker" class="emoji-picker hidden">
+          <span class="emoji">😀</span><span class="emoji">😂</span><span class="emoji">😍</span>
+          <span class="emoji">😎</span><span class="emoji">😭</span><span class="emoji">😡</span>
+          <span class="emoji">👍</span><span class="emoji">👎</span><span class="emoji">🔥</span>
+          <span class="emoji">❤️</span><span class="emoji">💔</span><span class="emoji">🎉</span>
+          <span class="emoji">🙏</span><span class="emoji">🤔</span><span class="emoji">😴</span>
+          <span class="emoji">🤯</span><span class="emoji">🤮</span><span class="emoji">🤡</span>
+          <span class="emoji">👻</span><span class="emoji">💩</span><span class="emoji">🤖</span>
+
+          <!-- Кнопка загрузки своего набора -->
+          <label for="emoji-upload" class="emoji-upload-label" title="Загрузить свой набор (txt)">
+            ➕
+          </label>
+          <input type="file" id="emoji-upload" accept=".txt" style="display: none;">
+        </div>
+      </form>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
